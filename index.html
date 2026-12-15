@@ -129,6 +129,7 @@
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
     .hidden { display:none !important; }
   </style>
+<script src="https://cgn210-alt.github.io/updated.js"></script>
 </head>
 <body>
 
@@ -370,7 +371,9 @@ function on(path, fn) {
   return r;
 }
 function listenNotices() {
-  on('notices', function (v) { _notices = v || {}; renderNotices(); render(); });
+  on('notices', function (v) { _notices = v || {}; noticeStamp(_notices); renderNotices(); render(); });
+  // 하단 '최종 수정': 관리자가 공지를 올리거나 고친 시각도 반영
+  function noticeStamp(o) { Object.keys(o).forEach(function (k) { if (o[k] && o[k].at) cgnUpdated(o[k].at); }); }
 }
 function startMain() {
   if (_wk) { render(); return; }

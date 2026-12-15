@@ -130,6 +130,7 @@
       .tabs .btn { padding:7px 4px; font-size:12.5px; min-width:22%; }
     }
   </style>
+<script src="https://cgn210-alt.github.io/updated.js"></script>
 </head>
 <body>
 
@@ -424,7 +425,7 @@ function enter() {
       if (first) { advance(); if (_tab === 'stats') loadStats(); }   // 통계 탭으로 바로 들어온 경우 명단이 온 뒤 다시 그림
     });
     on('holidays', function (v) { _holidays = v || {}; renderHolidays(); renderWeek(); });
-    on('notices', function (v) { _notices = v || {}; renderNotices(); });
+    on('notices', function (v) { _notices = v || {}; Object.keys(_notices).forEach(function (k) { if (_notices[k] && _notices[k].at) cgnUpdated(_notices[k].at); }); renderNotices(); });
     watchDay();
     watchWeek();
   }
